@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android memblokir traffic HTTP (non-HTTPS) secara default sejak API 28.
+  Backend PHP lokal (XAMPP/Laragon) pada saat development biasanya masih
+  HTTP, jadi domain-domain berikut diizinkan pakai cleartext.
+  Untuk build rilis/production, ganti backend ke HTTPS dan hapus file ini.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">10.0.2.2</domain>
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">127.0.0.1</domain>
+    </domain-config>
+</network-security-config>
